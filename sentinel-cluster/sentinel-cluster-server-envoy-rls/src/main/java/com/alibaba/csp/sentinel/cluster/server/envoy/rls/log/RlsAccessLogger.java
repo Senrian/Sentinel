@@ -16,6 +16,7 @@
 package com.alibaba.csp.sentinel.cluster.server.envoy.rls.log;
 
 import com.alibaba.csp.sentinel.cluster.server.envoy.rls.SentinelEnvoyRlsConstants;
+import com.alibaba.csp.sentinel.log.RecordLog;
 import com.alibaba.csp.sentinel.util.StringUtil;
 
 /**
@@ -29,7 +30,7 @@ public final class RlsAccessLogger {
         try {
             enabled = "on".equalsIgnoreCase(System.getenv(SentinelEnvoyRlsConstants.ENABLE_ACCESS_LOG_ENV_KEY));
         } catch (Exception ex) {
-            ex.printStackTrace();
+            RecordLog.warn("[RlsAccessLogger] Failed to read access log env", ex);
         }
     }
 
